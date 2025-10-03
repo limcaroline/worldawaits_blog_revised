@@ -31,6 +31,7 @@ def post_detail(request, slug):
     comments = post.comments.all().order_by("-created_on")
     comment_count = post.comments.filter(approved=True).count()
     if request.method == "POST":
+        print("Received a POST request")
         comment_form = CommentForm(data=request.POST)
         if comment_form.is_valid():
             comment = comment_form.save(commit=False)
@@ -40,11 +41,12 @@ def post_detail(request, slug):
             messages.add_message(
                 request,
                 messages.SUCCESS,
-                "Comment submitted and awaiting approval"
+                "Comment submitted, pending approval"
             )
             comment_form = CommentForm()
     else:
         comment_form = CommentForm()
+        print("Rendering template")
 
     return render(
         request,
